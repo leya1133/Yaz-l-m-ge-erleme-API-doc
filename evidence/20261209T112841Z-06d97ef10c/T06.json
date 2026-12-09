@@ -1,0 +1,74 @@
+{
+  "id": "T06",
+  "suite": "baseline",
+  "endpoint": "/users/{username}",
+  "method": "GET",
+  "title": "Bulunmayan kullanıcı",
+  "oracle": "missing",
+  "inputs": [
+    {
+      "path": {
+        "username": "olmayan-kullanici-12345"
+      },
+      "query": {}
+    }
+  ],
+  "expected": "404 ve JSON hata mesajı",
+  "expected_status": 404,
+  "source": "REPORT_BASELINE",
+  "documented_statuses": [
+    "200",
+    "404"
+  ],
+  "statuses": [
+    404
+  ],
+  "behavior": "PASS",
+  "actual": "JSON hata mesajı",
+  "documentation": "COMPLIANT",
+  "documentation_checks": [
+    "COMPLIANT"
+  ],
+  "observations": [
+    {
+      "input": {
+        "path": {
+          "username": "olmayan-kullanici-12345"
+        },
+        "query": {}
+      },
+      "url": "https://api.github.com/users/olmayan-kullanici-12345",
+      "status": 404,
+      "headers": {
+        "date": "Wed, 09 Dec 2026 11:28:44 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-github-api-version-selected": "2022-11-28",
+        "x-ratelimit-limit": "60",
+        "x-ratelimit-remaining": "45",
+        "x-ratelimit-resource": "core",
+        "x-ratelimit-reset": "1796819216",
+        "x-github-request-id": "E3E9:897B1:66E9CB4:96B6A02:6B193B6C"
+      },
+      "body": {
+        "message": "Not Found",
+        "documentation_url": "https://docs.github.com/rest",
+        "status": "404"
+      },
+      "elapsed_ms": 244.07,
+      "timestamp": "2026-12-09T11:28:45.511815+00:00",
+      "response_key": "404",
+      "schema": "VALID",
+      "schema_errors": []
+    }
+  ],
+  "environment": null,
+  "consistency_violation": false,
+  "evidence": [
+    "evidence/20261209T112841Z-06d97ef10c/T06.json"
+  ],
+  "api_version": "2022-11-28",
+  "openapi_version": "3.0.3",
+  "spec_sha256": "749e7a8490347f87cf33978b09a94721e9d696a134f1004ed6844cb7629b6a75",
+  "mode": "LIVE_GITHUB",
+  "client_only": false
+}

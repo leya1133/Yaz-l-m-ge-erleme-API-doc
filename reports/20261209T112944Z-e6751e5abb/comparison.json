@@ -1,0 +1,382 @@
+[
+  {
+    "Test ID": "E01",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"per_page\": -1}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | EXPLORATORY_OBSERVATION: Sınır dışı değer için yanıtı kaydet",
+    "API’de gerçekleşen": "HTTP [200] | Deneysel girdi: HTTP [200], liste boyutu [30]. Uygulanan normalleştirme kuralı belirsiz.",
+    "API davranış sonucu": "INCONCLUSIVE",
+    "Dokümantasyon uyumluluğu": "DOCUMENTATION_AMBIGUITY",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E01.json"
+  },
+  {
+    "Test ID": "E02",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"per_page\": 1}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | OFFICIAL_DOCUMENTATION: Sayfada en fazla 1 kayıt",
+    "API’de gerçekleşen": "HTTP [200] | 1 kayıt / sınır 1",
+    "API davranış sonucu": "PASS",
+    "Dokümantasyon uyumluluğu": "COMPLIANT",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E02.json"
+  },
+  {
+    "Test ID": "E03",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"per_page\": 2}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | OFFICIAL_DOCUMENTATION: Sayfada en fazla 2 kayıt",
+    "API’de gerçekleşen": "HTTP [200] | 2 kayıt / sınır 2",
+    "API davranış sonucu": "PASS",
+    "Dokümantasyon uyumluluğu": "COMPLIANT",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E03.json"
+  },
+  {
+    "Test ID": "E04",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"per_page\": 30}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | OFFICIAL_DOCUMENTATION: Sayfada en fazla 30 kayıt",
+    "API’de gerçekleşen": "HTTP [200] | 30 kayıt / sınır 30",
+    "API davranış sonucu": "PASS",
+    "Dokümantasyon uyumluluğu": "COMPLIANT",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E04.json"
+  },
+  {
+    "Test ID": "E05",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"per_page\": 99}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | OFFICIAL_DOCUMENTATION: Sayfada en fazla 99 kayıt",
+    "API’de gerçekleşen": "HTTP [200] | 99 kayıt / sınır 99",
+    "API davranış sonucu": "PASS",
+    "Dokümantasyon uyumluluğu": "COMPLIANT",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E05.json"
+  },
+  {
+    "Test ID": "E06",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"per_page\": 100}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | OFFICIAL_DOCUMENTATION: Sayfada en fazla 100 kayıt",
+    "API’de gerçekleşen": "HTTP [200] | 100 kayıt / sınır 100",
+    "API davranış sonucu": "PASS",
+    "Dokümantasyon uyumluluğu": "COMPLIANT",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E06.json"
+  },
+  {
+    "Test ID": "E07",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"per_page\": 102}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | EXPLORATORY_OBSERVATION: Sınır dışı değer için yanıtı kaydet",
+    "API’de gerçekleşen": "HTTP [200] | Deneysel girdi: HTTP [200], liste boyutu [100]. Uygulanan normalleştirme kuralı belirsiz.",
+    "API davranış sonucu": "INCONCLUSIVE",
+    "Dokümantasyon uyumluluğu": "DOCUMENTATION_AMBIGUITY",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E07.json"
+  },
+  {
+    "Test ID": "E08",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"page\": 0}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | EXPLORATORY_OBSERVATION: Sayfa sınır davranışını kaydet",
+    "API’de gerçekleşen": "HTTP [200] | Deneysel girdi: HTTP [200], liste boyutu [30]. Uygulanan normalleştirme kuralı belirsiz.",
+    "API davranış sonucu": "INCONCLUSIVE",
+    "Dokümantasyon uyumluluğu": "DOCUMENTATION_AMBIGUITY",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E08.json"
+  },
+  {
+    "Test ID": "E09",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"page\": 1}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | OFFICIAL_DOCUMENTATION: 200 ve github depo listesi",
+    "API’de gerçekleşen": "HTTP [200] | github organizasyonu, depo alanları ve benzersiz ID",
+    "API davranış sonucu": "PASS",
+    "Dokümantasyon uyumluluğu": "COMPLIANT",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E09.json"
+  },
+  {
+    "Test ID": "E10",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"page\": 2}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | OFFICIAL_DOCUMENTATION: 200 ve github depo listesi",
+    "API’de gerçekleşen": "HTTP [200] | github organizasyonu, depo alanları ve benzersiz ID",
+    "API davranış sonucu": "PASS",
+    "Dokümantasyon uyumluluğu": "COMPLIANT",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E10.json"
+  },
+  {
+    "Test ID": "E11",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"per_page\": \"abc\"}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | EXPLORATORY_OBSERVATION: Reddetme / kabul davranışını ve gerçek durum kodunu kaydet",
+    "API’de gerçekleşen": "HTTP [200] | Deneysel girdi: HTTP [200], liste boyutu [30]. Uygulanan normalleştirme kuralı belirsiz.",
+    "API davranış sonucu": "INCONCLUSIVE",
+    "Dokümantasyon uyumluluğu": "DOCUMENTATION_AMBIGUITY",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E11.json"
+  },
+  {
+    "Test ID": "E12",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"per_page\": \"2.5\"}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | EXPLORATORY_OBSERVATION: Reddetme / kabul davranışını ve gerçek durum kodunu kaydet",
+    "API’de gerçekleşen": "HTTP [200] | Deneysel girdi: HTTP [200], liste boyutu [30]. Uygulanan normalleştirme kuralı belirsiz.",
+    "API davranış sonucu": "INCONCLUSIVE",
+    "Dokümantasyon uyumluluğu": "DOCUMENTATION_AMBIGUITY",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E12.json"
+  },
+  {
+    "Test ID": "E13",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"per_page\": \"true\"}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | EXPLORATORY_OBSERVATION: Reddetme / kabul davranışını ve gerçek durum kodunu kaydet",
+    "API’de gerçekleşen": "HTTP [200] | Deneysel girdi: HTTP [200], liste boyutu [30]. Uygulanan normalleştirme kuralı belirsiz.",
+    "API davranış sonucu": "INCONCLUSIVE",
+    "Dokümantasyon uyumluluğu": "DOCUMENTATION_AMBIGUITY",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E13.json"
+  },
+  {
+    "Test ID": "E14",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"per_page\": \"\"}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | EXPLORATORY_OBSERVATION: Reddetme / kabul davranışını ve gerçek durum kodunu kaydet",
+    "API’de gerçekleşen": "HTTP [200] | Deneysel girdi: HTTP [200], liste boyutu [30]. Uygulanan normalleştirme kuralı belirsiz.",
+    "API davranış sonucu": "INCONCLUSIVE",
+    "Dokümantasyon uyumluluğu": "DOCUMENTATION_AMBIGUITY",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E14.json"
+  },
+  {
+    "Test ID": "E15",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"page\": \"abc\"}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | EXPLORATORY_OBSERVATION: Reddetme / kabul davranışını ve gerçek durum kodunu kaydet",
+    "API’de gerçekleşen": "HTTP [200] | Deneysel girdi: HTTP [200], liste boyutu [30]. Uygulanan normalleştirme kuralı belirsiz.",
+    "API davranış sonucu": "INCONCLUSIVE",
+    "Dokümantasyon uyumluluğu": "DOCUMENTATION_AMBIGUITY",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E15.json"
+  },
+  {
+    "Test ID": "E16",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"page\": \"1.5\"}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | EXPLORATORY_OBSERVATION: Reddetme / kabul davranışını ve gerçek durum kodunu kaydet",
+    "API’de gerçekleşen": "HTTP [200] | Deneysel girdi: HTTP [200], liste boyutu [30]. Uygulanan normalleştirme kuralı belirsiz.",
+    "API davranış sonucu": "INCONCLUSIVE",
+    "Dokümantasyon uyumluluğu": "DOCUMENTATION_AMBIGUITY",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E16.json"
+  },
+  {
+    "Test ID": "E17",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"type\": \"invalid\"}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | EXPLORATORY_OBSERVATION: Reddetme / kabul davranışını ve gerçek durum kodunu kaydet",
+    "API’de gerçekleşen": "HTTP [200] | Deneysel girdi: HTTP [200], liste boyutu [30]. Uygulanan normalleştirme kuralı belirsiz.",
+    "API davranış sonucu": "INCONCLUSIVE",
+    "Dokümantasyon uyumluluğu": "DOCUMENTATION_AMBIGUITY",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E17.json"
+  },
+  {
+    "Test ID": "E18",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"type\": \"PUBLIC\"}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | EXPLORATORY_OBSERVATION: Reddetme / kabul davranışını ve gerçek durum kodunu kaydet",
+    "API’de gerçekleşen": "HTTP [200] | Deneysel girdi: HTTP [200], liste boyutu [30]. Uygulanan normalleştirme kuralı belirsiz.",
+    "API davranış sonucu": "INCONCLUSIVE",
+    "Dokümantasyon uyumluluğu": "DOCUMENTATION_AMBIGUITY",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E18.json"
+  },
+  {
+    "Test ID": "E19",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"type\": \"public,private\"}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | EXPLORATORY_OBSERVATION: Reddetme / kabul davranışını ve gerçek durum kodunu kaydet",
+    "API’de gerçekleşen": "HTTP [200] | Deneysel girdi: HTTP [200], liste boyutu [30]. Uygulanan normalleştirme kuralı belirsiz.",
+    "API davranış sonucu": "INCONCLUSIVE",
+    "Dokümantasyon uyumluluğu": "DOCUMENTATION_AMBIGUITY",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E19.json"
+  },
+  {
+    "Test ID": "E20",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"type\": \"\"}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | EXPLORATORY_OBSERVATION: Reddetme / kabul davranışını ve gerçek durum kodunu kaydet",
+    "API’de gerçekleşen": "HTTP [200] | Deneysel girdi: HTTP [200], liste boyutu [30]. Uygulanan normalleştirme kuralı belirsiz.",
+    "API davranış sonucu": "INCONCLUSIVE",
+    "Dokümantasyon uyumluluğu": "DOCUMENTATION_AMBIGUITY",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E20.json"
+  },
+  {
+    "Test ID": "E21",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"sort\": \"invalid\"}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | EXPLORATORY_OBSERVATION: Reddetme / kabul davranışını ve gerçek durum kodunu kaydet",
+    "API’de gerçekleşen": "HTTP [200] | Deneysel girdi: HTTP [200], liste boyutu [30]. Uygulanan normalleştirme kuralı belirsiz.",
+    "API davranış sonucu": "INCONCLUSIVE",
+    "Dokümantasyon uyumluluğu": "DOCUMENTATION_AMBIGUITY",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E21.json"
+  },
+  {
+    "Test ID": "E22",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"sort\": \"\"}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | EXPLORATORY_OBSERVATION: Reddetme / kabul davranışını ve gerçek durum kodunu kaydet",
+    "API’de gerçekleşen": "HTTP [200] | Deneysel girdi: HTTP [200], liste boyutu [30]. Uygulanan normalleştirme kuralı belirsiz.",
+    "API davranış sonucu": "INCONCLUSIVE",
+    "Dokümantasyon uyumluluğu": "DOCUMENTATION_AMBIGUITY",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E22.json"
+  },
+  {
+    "Test ID": "E23",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"direction\": \"random\"}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | EXPLORATORY_OBSERVATION: Reddetme / kabul davranışını ve gerçek durum kodunu kaydet",
+    "API’de gerçekleşen": "HTTP [200] | Deneysel girdi: HTTP [200], liste boyutu [30]. Uygulanan normalleştirme kuralı belirsiz.",
+    "API davranış sonucu": "INCONCLUSIVE",
+    "Dokümantasyon uyumluluğu": "DOCUMENTATION_AMBIGUITY",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E23.json"
+  },
+  {
+    "Test ID": "E24",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"direction\": \"ASC\"}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | EXPLORATORY_OBSERVATION: Reddetme / kabul davranışını ve gerçek durum kodunu kaydet",
+    "API’de gerçekleşen": "HTTP [200] | Deneysel girdi: HTTP [200], liste boyutu [30]. Uygulanan normalleştirme kuralı belirsiz.",
+    "API davranış sonucu": "INCONCLUSIVE",
+    "Dokümantasyon uyumluluğu": "DOCUMENTATION_AMBIGUITY",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E24.json"
+  },
+  {
+    "Test ID": "E25",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"\"}, \"query\": {}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | OPENAPI_CONTRACT: OpenAPI required doğrulaması, sıfır HTTP",
+    "API’de gerçekleşen": "HTTP [] | İstemci doğrulaması. Eksik alanlar ['org']. HTTP gönderilmedi.",
+    "API davranış sonucu": "PASS",
+    "Dokümantasyon uyumluluğu": "NOT_APPLICABLE",
+    "Kanıt": ""
+  },
+  {
+    "Test ID": "E26",
+    "Endpoint": "/repos/{owner}/{repo}",
+    "Test girdisi": "[{\"path\": {\"repo\": \"docs\"}, \"query\": {}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200', '403', '404', '301'] | OPENAPI_CONTRACT: OpenAPI required doğrulaması, sıfır HTTP",
+    "API’de gerçekleşen": "HTTP [] | İstemci doğrulaması. Eksik alanlar ['owner']. HTTP gönderilmedi.",
+    "API davranış sonucu": "PASS",
+    "Dokümantasyon uyumluluğu": "NOT_APPLICABLE",
+    "Kanıt": ""
+  },
+  {
+    "Test ID": "E27",
+    "Endpoint": "/repos/{owner}/{repo}",
+    "Test girdisi": "[{\"path\": {\"owner\": \"github\"}, \"query\": {}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200', '403', '404', '301'] | OPENAPI_CONTRACT: OpenAPI required doğrulaması, sıfır HTTP",
+    "API’de gerçekleşen": "HTTP [] | İstemci doğrulaması. Eksik alanlar ['repo']. HTTP gönderilmedi.",
+    "API davranış sonucu": "PASS",
+    "Dokümantasyon uyumluluğu": "NOT_APPLICABLE",
+    "Kanıt": ""
+  },
+  {
+    "Test ID": "E28",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"per_page\": 5, \"page\": 1, \"sort\": \"full_name\", \"direction\": \"asc\"}}, {\"path\": {\"org\": \"github\"}, \"query\": {\"per_page\": 5, \"page\": 2, \"sort\": \"full_name\", \"direction\": \"asc\"}}, {\"path\": {\"org\": \"github\"}, \"query\": {\"per_page\": 10, \"page\": 1, \"sort\": \"full_name\", \"direction\": \"asc\"}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | LOGICAL_INVARIANT: Ayrık sayfalar, 5+5=10 sıralı birleşimi ve boyut sınırı",
+    "API’de gerçekleşen": "HTTP [200, 200, 200] | Ayrık sayfalar ve sıralı birleşim doğrulandı.",
+    "API davranış sonucu": "PASS",
+    "Dokümantasyon uyumluluğu": "COMPLIANT",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E28.json"
+  },
+  {
+    "Test ID": "E29",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {}}, {\"path\": {\"org\": \"github\"}, \"query\": {\"per_page\": 30}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | OFFICIAL_DOCUMENTATION: Varsayılan ve açık 30 sorgularının sıralı ID eşitliği",
+    "API’de gerçekleşen": "HTTP [200, 200] | Sıralı ID listeleri eşit, 30 kayıt.",
+    "API davranış sonucu": "PASS",
+    "Dokümantasyon uyumluluğu": "COMPLIANT",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E29.json"
+  },
+  {
+    "Test ID": "E30",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"per_page\": 5, \"sort\": \"full_name\", \"direction\": \"asc\"}}, {\"path\": {\"org\": \"GITHUB\"}, \"query\": {\"per_page\": 5, \"sort\": \"full_name\", \"direction\": \"asc\"}}, {\"path\": {\"org\": \"GitHub\"}, \"query\": {\"per_page\": 5, \"sort\": \"full_name\", \"direction\": \"asc\"}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | OFFICIAL_DOCUMENTATION: Üç ad varyantı aynı sıralı ID’lere erişir",
+    "API’de gerçekleşen": "HTTP [200, 200, 200] | Sıralı ID listeleri eşit, 5 kayıt.",
+    "API davranış sonucu": "PASS",
+    "Dokümantasyon uyumluluğu": "COMPLIANT",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E30.json"
+  },
+  {
+    "Test ID": "E31",
+    "Endpoint": "/repos/{owner}/{repo}",
+    "Test girdisi": "[{\"path\": {\"owner\": \"olmayan-kullanici-12345\", \"repo\": \"docs\"}, \"query\": {}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200', '403', '404', '301'] | OFFICIAL_DOCUMENTATION: 404 ve JSON hata mesajı",
+    "API’de gerçekleşen": "HTTP [404] | JSON hata mesajı",
+    "API davranış sonucu": "PASS",
+    "Dokümantasyon uyumluluğu": "COMPLIANT",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E31.json"
+  },
+  {
+    "Test ID": "E32",
+    "Endpoint": "/repos/{owner}/{repo}",
+    "Test girdisi": "[{\"path\": {\"owner\": \"olmayan-kullanici-12345\", \"repo\": \"olmayan-depo-12345\"}, \"query\": {}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200', '403', '404', '301'] | OFFICIAL_DOCUMENTATION: 404 ve JSON hata mesajı",
+    "API’de gerçekleşen": "HTTP [404] | JSON hata mesajı",
+    "API davranış sonucu": "PASS",
+    "Dokümantasyon uyumluluğu": "COMPLIANT",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E32.json"
+  },
+  {
+    "Test ID": "E33",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"type\": \"forks\"}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | OFFICIAL_DOCUMENTATION: fork=True",
+    "API’de gerçekleşen": "HTTP [200] | 30 kayıtta fork=True",
+    "API davranış sonucu": "PASS",
+    "Dokümantasyon uyumluluğu": "COMPLIANT",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E33.json"
+  },
+  {
+    "Test ID": "E34",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"type\": \"sources\"}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | OFFICIAL_DOCUMENTATION: fork=False",
+    "API’de gerçekleşen": "HTTP [200] | 30 kayıtta fork=False",
+    "API davranış sonucu": "PASS",
+    "Dokümantasyon uyumluluğu": "COMPLIANT",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E34.json"
+  },
+  {
+    "Test ID": "E35",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"sort\": \"full_name\", \"direction\": \"desc\"}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | OFFICIAL_DOCUMENTATION: full_name sayfa içinde azalan",
+    "API’de gerçekleşen": "HTTP [200] | full_name alanı sayfa içinde desc yönde",
+    "API davranış sonucu": "PASS",
+    "Dokümantasyon uyumluluğu": "COMPLIANT",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E35.json"
+  },
+  {
+    "Test ID": "E36",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"sort\": \"created\", \"direction\": \"desc\"}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | OFFICIAL_DOCUMENTATION: created_at sayfa içinde azalan",
+    "API’de gerçekleşen": "HTTP [403] | rate limit",
+    "API davranış sonucu": "INCONCLUSIVE",
+    "Dokümantasyon uyumluluğu": "NOT_EVALUATED",
+    "Kanıt": "evidence/20261209T112944Z-e6751e5abb/E36.json"
+  },
+  {
+    "Test ID": "E37",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"sort\": \"updated\", \"direction\": \"desc\"}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | OFFICIAL_DOCUMENTATION: updated_at sayfa içinde azalan",
+    "API’de gerçekleşen": "HTTP [] | Rate limit sonrası yeni istek durduruldu.",
+    "API davranış sonucu": "SKIPPED",
+    "Dokümantasyon uyumluluğu": "NOT_EVALUATED",
+    "Kanıt": ""
+  },
+  {
+    "Test ID": "E38",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"sort\": \"pushed\", \"direction\": \"desc\"}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | OFFICIAL_DOCUMENTATION: pushed_at sayfa içinde azalan",
+    "API’de gerçekleşen": "HTTP [] | Rate limit sonrası yeni istek durduruldu.",
+    "API davranış sonucu": "SKIPPED",
+    "Dokümantasyon uyumluluğu": "NOT_EVALUATED",
+    "Kanıt": ""
+  }
+]

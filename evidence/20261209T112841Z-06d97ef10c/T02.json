@@ -1,0 +1,73 @@
+{
+  "id": "T02",
+  "suite": "baseline",
+  "endpoint": "/orgs/{org}/repos",
+  "method": "GET",
+  "title": "Bulunmayan organizasyon",
+  "oracle": "missing",
+  "inputs": [
+    {
+      "path": {
+        "org": "olmayan-organizasyon-12345"
+      },
+      "query": {}
+    }
+  ],
+  "expected": "404 ve JSON hata mesajı",
+  "expected_status": 404,
+  "source": "REPORT_BASELINE",
+  "documented_statuses": [
+    "200"
+  ],
+  "statuses": [
+    404
+  ],
+  "behavior": "PASS",
+  "actual": "JSON hata mesajı",
+  "documentation": "UNDOCUMENTED_STATUS",
+  "documentation_checks": [
+    "UNDOCUMENTED_STATUS"
+  ],
+  "observations": [
+    {
+      "input": {
+        "path": {
+          "org": "olmayan-organizasyon-12345"
+        },
+        "query": {}
+      },
+      "url": "https://api.github.com/orgs/olmayan-organizasyon-12345/repos",
+      "status": 404,
+      "headers": {
+        "date": "Wed, 09 Dec 2026 11:28:43 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-github-api-version-selected": "2022-11-28",
+        "x-ratelimit-limit": "60",
+        "x-ratelimit-remaining": "49",
+        "x-ratelimit-resource": "core",
+        "x-ratelimit-reset": "1796819216",
+        "x-github-request-id": "E3E9:897B1:66E8BB4:96B5076:6B193B6B"
+      },
+      "body": {
+        "message": "Not Found",
+        "documentation_url": "https://docs.github.com/rest/repos/repos#list-organization-repositories",
+        "status": "404"
+      },
+      "elapsed_ms": 261.1,
+      "timestamp": "2026-12-09T11:28:44.289153+00:00",
+      "response_key": null,
+      "schema": "NOT_EVALUATED",
+      "schema_errors": []
+    }
+  ],
+  "environment": null,
+  "consistency_violation": false,
+  "evidence": [
+    "evidence/20261209T112841Z-06d97ef10c/T02.json"
+  ],
+  "api_version": "2022-11-28",
+  "openapi_version": "3.0.3",
+  "spec_sha256": "749e7a8490347f87cf33978b09a94721e9d696a134f1004ed6844cb7629b6a75",
+  "mode": "LIVE_GITHUB",
+  "client_only": false
+}

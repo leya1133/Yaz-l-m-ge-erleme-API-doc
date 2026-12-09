@@ -1,0 +1,104 @@
+{
+  "id": "T05",
+  "suite": "baseline",
+  "endpoint": "/users/{username}",
+  "method": "GET",
+  "title": "Geçerli kullanıcı",
+  "oracle": "user",
+  "inputs": [
+    {
+      "path": {
+        "username": "octocat"
+      },
+      "query": {}
+    }
+  ],
+  "expected": "200, octocat, ID 583231 ve User",
+  "expected_status": 200,
+  "source": "REPORT_BASELINE",
+  "documented_statuses": [
+    "200",
+    "404"
+  ],
+  "statuses": [
+    200
+  ],
+  "behavior": "PASS",
+  "actual": "octocat kimliği, sabit test ID’si ve hesap türü",
+  "documentation": "COMPLIANT",
+  "documentation_checks": [
+    "COMPLIANT"
+  ],
+  "observations": [
+    {
+      "input": {
+        "path": {
+          "username": "octocat"
+        },
+        "query": {}
+      },
+      "url": "https://api.github.com/users/octocat",
+      "status": 200,
+      "headers": {
+        "date": "Wed, 09 Dec 2026 11:28:44 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-github-api-version-selected": "2022-11-28",
+        "x-ratelimit-limit": "60",
+        "x-ratelimit-remaining": "46",
+        "x-ratelimit-resource": "core",
+        "x-ratelimit-reset": "1796819216",
+        "x-github-request-id": "E3E9:897B1:66E984A:96B63CD:6B193B6C"
+      },
+      "body": {
+        "login": "octocat",
+        "id": 583231,
+        "node_id": "MDQ6VXNlcjU4MzIzMQ==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/583231?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/octocat",
+        "html_url": "https://github.com/octocat",
+        "followers_url": "https://api.github.com/users/octocat/followers",
+        "following_url": "https://api.github.com/users/octocat/following{/other_user}",
+        "gists_url": "https://api.github.com/users/octocat/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/octocat/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/octocat/subscriptions",
+        "organizations_url": "https://api.github.com/users/octocat/orgs",
+        "repos_url": "https://api.github.com/users/octocat/repos",
+        "events_url": "https://api.github.com/users/octocat/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/octocat/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false,
+        "name": "The Octocat",
+        "company": "@github",
+        "blog": "https://github.blog",
+        "location": "San Francisco",
+        "email": "[REDACTED]",
+        "hireable": null,
+        "bio": null,
+        "twitter_username": null,
+        "public_repos": 8,
+        "public_gists": 8,
+        "followers": 25599,
+        "following": 9,
+        "created_at": "2011-01-25T18:44:36Z",
+        "updated_at": "2026-11-22T12:47:20Z"
+      },
+      "elapsed_ms": 296.14,
+      "timestamp": "2026-12-09T11:28:45.201692+00:00",
+      "response_key": "200",
+      "schema": "VALID",
+      "schema_errors": []
+    }
+  ],
+  "environment": null,
+  "consistency_violation": false,
+  "evidence": [
+    "evidence/20261209T112841Z-06d97ef10c/T05.json"
+  ],
+  "api_version": "2022-11-28",
+  "openapi_version": "3.0.3",
+  "spec_sha256": "749e7a8490347f87cf33978b09a94721e9d696a134f1004ed6844cb7629b6a75",
+  "mode": "LIVE_GITHUB",
+  "client_only": false
+}

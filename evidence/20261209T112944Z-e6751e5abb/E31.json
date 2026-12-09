@@ -1,0 +1,78 @@
+{
+  "id": "E31",
+  "suite": "extended",
+  "endpoint": "/repos/{owner}/{repo}",
+  "method": "GET",
+  "title": "Geçersiz owner + docs",
+  "oracle": "missing",
+  "inputs": [
+    {
+      "path": {
+        "owner": "olmayan-kullanici-12345",
+        "repo": "docs"
+      },
+      "query": {}
+    }
+  ],
+  "expected": "404 ve JSON hata mesajı",
+  "expected_status": 404,
+  "source": "OFFICIAL_DOCUMENTATION",
+  "documented_statuses": [
+    "200",
+    "403",
+    "404",
+    "301"
+  ],
+  "statuses": [
+    404
+  ],
+  "behavior": "PASS",
+  "actual": "JSON hata mesajı",
+  "documentation": "COMPLIANT",
+  "documentation_checks": [
+    "COMPLIANT"
+  ],
+  "observations": [
+    {
+      "input": {
+        "path": {
+          "owner": "olmayan-kullanici-12345",
+          "repo": "docs"
+        },
+        "query": {}
+      },
+      "url": "https://api.github.com/repos/olmayan-kullanici-12345/docs",
+      "status": 404,
+      "headers": {
+        "date": "Wed, 09 Dec 2026 11:30:13 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-github-api-version-selected": "2022-11-28",
+        "x-ratelimit-limit": "60",
+        "x-ratelimit-remaining": "4",
+        "x-ratelimit-resource": "core",
+        "x-ratelimit-reset": "1796819216",
+        "x-github-request-id": "CA4B:11A5F9:62B7270:90F05D9:6B193BC4"
+      },
+      "body": {
+        "message": "Not Found",
+        "documentation_url": "https://docs.github.com/rest/repos/repos#get-a-repository",
+        "status": "404"
+      },
+      "elapsed_ms": 257.4,
+      "timestamp": "2026-12-09T11:30:13.867285+00:00",
+      "response_key": "404",
+      "schema": "VALID",
+      "schema_errors": []
+    }
+  ],
+  "environment": null,
+  "consistency_violation": false,
+  "evidence": [
+    "evidence/20261209T112944Z-e6751e5abb/E31.json"
+  ],
+  "api_version": "2022-11-28",
+  "openapi_version": "3.0.3",
+  "spec_sha256": "749e7a8490347f87cf33978b09a94721e9d696a134f1004ed6844cb7629b6a75",
+  "mode": "LIVE_GITHUB",
+  "client_only": false
+}

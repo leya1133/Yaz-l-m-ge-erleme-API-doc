@@ -1,0 +1,122 @@
+[
+  {
+    "Test ID": "T01",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | REPORT_BASELINE: 200 ve benzersiz github depoları",
+    "API’de gerçekleşen": "HTTP [200] | github organizasyonu, depo alanları ve benzersiz ID",
+    "API davranış sonucu": "PASS",
+    "Dokümantasyon uyumluluğu": "COMPLIANT",
+    "Kanıt": "evidence/20261209T112841Z-06d97ef10c/T01.json"
+  },
+  {
+    "Test ID": "T02",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"olmayan-organizasyon-12345\"}, \"query\": {}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | REPORT_BASELINE: 404 ve JSON hata mesajı",
+    "API’de gerçekleşen": "HTTP [404] | JSON hata mesajı",
+    "API davranış sonucu": "PASS",
+    "Dokümantasyon uyumluluğu": "UNDOCUMENTED_STATUS",
+    "Kanıt": "evidence/20261209T112841Z-06d97ef10c/T02.json"
+  },
+  {
+    "Test ID": "T03",
+    "Endpoint": "/repos/{owner}/{repo}",
+    "Test girdisi": "[{\"path\": {\"owner\": \"github\", \"repo\": \"docs\"}, \"query\": {}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200', '403', '404', '301'] | REPORT_BASELINE: 200, github/docs ve public depo",
+    "API’de gerçekleşen": "HTTP [200] | github/docs depo kimliği, sahibi ve gizlilik",
+    "API davranış sonucu": "PASS",
+    "Dokümantasyon uyumluluğu": "COMPLIANT",
+    "Kanıt": "evidence/20261209T112841Z-06d97ef10c/T03.json"
+  },
+  {
+    "Test ID": "T04",
+    "Endpoint": "/repos/{owner}/{repo}",
+    "Test girdisi": "[{\"path\": {\"owner\": \"github\", \"repo\": \"olmayan-depo-12345\"}, \"query\": {}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200', '403', '404', '301'] | REPORT_BASELINE: 404 ve JSON hata mesajı",
+    "API’de gerçekleşen": "HTTP [404] | JSON hata mesajı",
+    "API davranış sonucu": "PASS",
+    "Dokümantasyon uyumluluğu": "COMPLIANT",
+    "Kanıt": "evidence/20261209T112841Z-06d97ef10c/T04.json"
+  },
+  {
+    "Test ID": "T05",
+    "Endpoint": "/users/{username}",
+    "Test girdisi": "[{\"path\": {\"username\": \"octocat\"}, \"query\": {}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200', '404'] | REPORT_BASELINE: 200, octocat, ID 583231 ve User",
+    "API’de gerçekleşen": "HTTP [200] | octocat kimliği, sabit test ID’si ve hesap türü",
+    "API davranış sonucu": "PASS",
+    "Dokümantasyon uyumluluğu": "COMPLIANT",
+    "Kanıt": "evidence/20261209T112841Z-06d97ef10c/T05.json"
+  },
+  {
+    "Test ID": "T06",
+    "Endpoint": "/users/{username}",
+    "Test girdisi": "[{\"path\": {\"username\": \"olmayan-kullanici-12345\"}, \"query\": {}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200', '404'] | REPORT_BASELINE: 404 ve JSON hata mesajı",
+    "API’de gerçekleşen": "HTTP [404] | JSON hata mesajı",
+    "API davranış sonucu": "PASS",
+    "Dokümantasyon uyumluluğu": "COMPLIANT",
+    "Kanıt": "evidence/20261209T112841Z-06d97ef10c/T06.json"
+  },
+  {
+    "Test ID": "T07",
+    "Endpoint": "/users/{username}",
+    "Test girdisi": "[{\"path\": {\"username\": \"\"}, \"query\": {}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200', '404'] | OPENAPI_CONTRACT: OpenAPI required kontrolü, sıfır HTTP",
+    "API’de gerçekleşen": "HTTP [] | İstemci doğrulaması. Eksik alanlar ['username']. HTTP gönderilmedi.",
+    "API davranış sonucu": "PASS",
+    "Dokümantasyon uyumluluğu": "NOT_APPLICABLE",
+    "Kanıt": ""
+  },
+  {
+    "Test ID": "T08",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"per_page\": 101}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | REPORT_BASELINE: Raporda 200 ve 100 kayıt",
+    "API’de gerçekleşen": "HTTP [200] | 100 kayıt. 101 değerinin sınırlandırılması deneysel gözlem.",
+    "API davranış sonucu": "PASS",
+    "Dokümantasyon uyumluluğu": "DOCUMENTATION_AMBIGUITY",
+    "Kanıt": "evidence/20261209T112841Z-06d97ef10c/T08.json"
+  },
+  {
+    "Test ID": "T09",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"per_page\": 0}}, {\"path\": {\"org\": \"github\"}, \"query\": {}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | REPORT_BASELINE: Raporda 200 ve 30 kayıt, varsayılanla sıra karşılaştırması",
+    "API’de gerçekleşen": "HTTP [200, 200] | Sıralı ID listeleri eşit, 30 kayıt.",
+    "API davranış sonucu": "PASS",
+    "Dokümantasyon uyumluluğu": "DOCUMENTATION_AMBIGUITY",
+    "Kanıt": "evidence/20261209T112841Z-06d97ef10c/T09.json"
+  },
+  {
+    "Test ID": "T10",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"page\": -1}}, {\"path\": {\"org\": \"github\"}, \"query\": {\"page\": 1}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | REPORT_BASELINE: Raporda 200 ve liste, ilk sayfayla ID ve sıra karşılaştırması",
+    "API’de gerçekleşen": "HTTP [200, 200] | Sıralı ID listeleri eşit, 30 kayıt.",
+    "API davranış sonucu": "PASS",
+    "Dokümantasyon uyumluluğu": "DOCUMENTATION_AMBIGUITY",
+    "Kanıt": "evidence/20261209T112841Z-06d97ef10c/T10.json"
+  },
+  {
+    "Test ID": "T11",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"type\": \"public\"}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | OFFICIAL_DOCUMENTATION: 200 ve private=false",
+    "API’de gerçekleşen": "HTTP [200] | 30 kayıtta private=False",
+    "API davranış sonucu": "PASS",
+    "Dokümantasyon uyumluluğu": "COMPLIANT",
+    "Kanıt": "evidence/20261209T112841Z-06d97ef10c/T11.json"
+  },
+  {
+    "Test ID": "T12",
+    "Endpoint": "/orgs/{org}/repos",
+    "Test girdisi": "[{\"path\": {\"org\": \"github\"}, \"query\": {\"sort\": \"full_name\", \"direction\": \"asc\", \"per_page\": 100}}]",
+    "Dokümantasyonda beklenen": "HTTP ['200'] | OFFICIAL_DOCUMENTATION: 200 ve full_name artan",
+    "API’de gerçekleşen": "HTTP [200] | full_name alanı sayfa içinde asc yönde",
+    "API davranış sonucu": "PASS",
+    "Dokümantasyon uyumluluğu": "COMPLIANT",
+    "Kanıt": "evidence/20261209T112841Z-06d97ef10c/T12.json"
+  }
+]

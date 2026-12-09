@@ -1,0 +1,9 @@
+[
+  {
+    "op": "add",
+    "path": "/paths/~1orgs~1{org}~1repos/get/responses/404",
+    "value": {
+      "$ref": "#/components/responses/not_found"
+    }
+  }
+]

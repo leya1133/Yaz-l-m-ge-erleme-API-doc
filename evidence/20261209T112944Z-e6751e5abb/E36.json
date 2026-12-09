@@ -1,0 +1,77 @@
+{
+  "id": "E36",
+  "suite": "extended",
+  "endpoint": "/orgs/{org}/repos",
+  "method": "GET",
+  "title": "created azalan",
+  "oracle": "sort",
+  "inputs": [
+    {
+      "path": {
+        "org": "github"
+      },
+      "query": {
+        "sort": "created",
+        "direction": "desc"
+      }
+    }
+  ],
+  "expected": "created_at sayfa içinde azalan",
+  "expected_status": 200,
+  "source": "OFFICIAL_DOCUMENTATION",
+  "documented_statuses": [
+    "200"
+  ],
+  "statuses": [
+    403
+  ],
+  "behavior": "INCONCLUSIVE",
+  "actual": "rate limit",
+  "documentation": "NOT_EVALUATED",
+  "documentation_checks": [
+    "NOT_EVALUATED"
+  ],
+  "observations": [
+    {
+      "input": {
+        "path": {
+          "org": "github"
+        },
+        "query": {
+          "sort": "created",
+          "direction": "desc"
+        }
+      },
+      "url": "https://api.github.com/orgs/github/repos?sort=created&direction=desc",
+      "status": 403,
+      "headers": {
+        "date": "Wed, 09 Dec 2026 11:30:16 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-ratelimit-limit": "60",
+        "x-ratelimit-remaining": "0",
+        "x-ratelimit-resource": "core",
+        "x-ratelimit-reset": "1796819216",
+        "x-github-request-id": "CA4B:11A5F9:62B9EEB:90F47D8:6B193BC8"
+      },
+      "body": {
+        "message": "API rate limit exceeded for [REDACTED]. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)",
+        "documentation_url": "https://docs.github.com/rest/overview/resources-in-the-rest-api#rate-limiting"
+      },
+      "elapsed_ms": 86.49,
+      "timestamp": "2026-12-09T11:30:17.001594+00:00",
+      "response_key": null,
+      "schema": "NOT_EVALUATED",
+      "schema_errors": []
+    }
+  ],
+  "environment": "rate limit",
+  "consistency_violation": false,
+  "evidence": [
+    "evidence/20261209T112944Z-e6751e5abb/E36.json"
+  ],
+  "api_version": "2022-11-28",
+  "openapi_version": "3.0.3",
+  "spec_sha256": "749e7a8490347f87cf33978b09a94721e9d696a134f1004ed6844cb7629b6a75",
+  "mode": "LIVE_GITHUB",
+  "client_only": false
+}

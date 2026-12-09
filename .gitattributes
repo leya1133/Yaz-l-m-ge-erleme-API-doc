@@ -1,0 +1,4 @@
+* text=auto
+
+# Preserve upstream bytes for the specification SHA-256 check.
+/specifications/github-openapi.json -text

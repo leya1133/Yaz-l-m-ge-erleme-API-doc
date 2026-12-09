@@ -1,0 +1,260 @@
+{
+  "metadata": {
+    "source_url": "https://raw.githubusercontent.com/github/rest-api-description/77ac49f6478ee7ad47a4e9aec147f8aba3ca5bb6/descriptions/api.github.com/api.github.com.2022-11-28.json",
+    "commit": "77ac49f6478ee7ad47a4e9aec147f8aba3ca5bb6",
+    "downloaded_at": "2026-12-09T11:28:21.060408+00:00",
+    "openapi": "3.0.3",
+    "spec_version": "1.1.4",
+    "sha256": "749e7a8490347f87cf33978b09a94721e9d696a134f1004ed6844cb7629b6a75",
+    "api_version": "2022-11-28"
+  },
+  "operations": [
+    {
+      "path": "/orgs/{org}/repos",
+      "method": "GET",
+      "operation_id": "repos/list-for-org",
+      "description": "Lists repositories for the specified organization.\n\n> [!NOTE]\n> In order to see the `security_and_analysis` block for a repository you must have admin permissions for the repository or be an owner or security manager for the organization that owns the repository. For more information, see \"[Managing security managers in your organization](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization).\"",
+      "parameters": [
+        {
+          "name": "org",
+          "description": "The organization name. The name is not case sensitive.",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "type",
+          "description": "Specifies the types of repositories you want returned.\n\n- `all`: All repositories the caller can access in the organization.\n- `public`: Public repositories.\n- `private`: Private repositories.\n- `forks`: Repositories that are forks of another repository.\n- `sources`: Repositories that are not forks.\n- `member`: Repositories that the authenticated user has access to through direct collaboration or organization permissions, such as team membership or organization ownership.\n\nThese filters can overlap. For example, a fork can be public or private, and either a fork or a source repository can be returned by `member`. Only one `type` value can be specified per request. All results are subject to the caller's access permissions.\n\nFor more information, see \"[Repository terminology](https://docs.github.com/repositories/creating-and-managing-repositories/about-repositories#repository-terminology).\"",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "all",
+              "public",
+              "private",
+              "forks",
+              "sources",
+              "member"
+            ],
+            "default": "all"
+          }
+        },
+        {
+          "name": "sort",
+          "description": "The property to sort the results by.",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "created",
+              "updated",
+              "pushed",
+              "full_name"
+            ],
+            "default": "created"
+          }
+        },
+        {
+          "name": "direction",
+          "description": "The order to sort by. Default: `asc` when using `full_name`, otherwise `desc`.",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          }
+        },
+        {
+          "name": "per_page",
+          "description": "The number of results per page (max 100). For more information, see \"[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).\"",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "default": 30
+          }
+        },
+        {
+          "name": "page",
+          "description": "The page number of the results to fetch. For more information, see \"[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).\"",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "default": 1
+          }
+        }
+      ],
+      "request_body": null,
+      "responses": {
+        "200": {
+          "description": "Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/minimal-repository"
+                }
+              },
+              "examples": {
+                "default": {
+                  "$ref": "#/components/examples/minimal-repository-items"
+                }
+              }
+            }
+          },
+          "headers": {
+            "Link": {
+              "$ref": "#/components/headers/link"
+            }
+          }
+        }
+      },
+      "official_docs": "https://docs.github.com/rest/repos/repos#list-organization-repositories"
+    },
+    {
+      "path": "/repos/{owner}/{repo}",
+      "method": "GET",
+      "operation_id": "repos/get",
+      "description": "The `parent` and `source` objects are present when the repository is a fork. `parent` is the repository this repository was forked from, `source` is the ultimate source for the network.\n\nWhen present and non-empty, `temp_clone_token` is a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs.\n\n> [!NOTE]\n> - In order to see the `security_and_analysis` block for a repository you must have admin permissions for the repository or be an owner or security manager for the organization that owns the repository. For more information, see \"[Managing security managers in your organization](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization).\"\n> - To view merge-related settings, you must have the `contents:read` and `contents:write` permissions.",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "The account owner of the repository. The name is not case sensitive.",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "repo",
+          "description": "The name of the repository without the `.git` extension. The name is not case sensitive.",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request_body": null,
+      "responses": {
+        "200": {
+          "description": "Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/full-repository"
+              },
+              "examples": {
+                "default-response": {
+                  "$ref": "#/components/examples/full-repository-default-response"
+                }
+              }
+            }
+          }
+        },
+        "403": {
+          "description": "Forbidden",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/basic-error"
+              }
+            }
+          }
+        },
+        "404": {
+          "description": "Resource not found",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/basic-error"
+              }
+            }
+          }
+        },
+        "301": {
+          "description": "Moved permanently",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/basic-error"
+              }
+            }
+          }
+        }
+      },
+      "official_docs": "https://docs.github.com/rest/repos/repos#get-a-repository"
+    },
+    {
+      "path": "/users/{username}",
+      "method": "GET",
+      "operation_id": "users/get-by-username",
+      "description": "Provides publicly available information about someone with a GitHub account.\n\nIf the specified user has a [private profile](https://docs.github.com/account-and-profile/concepts/personal-profile#private-profiles), the `followers` and `following` values are `0` unless the request is authenticated as that user. A request authenticated as the specified user returns the actual values even if the token has no OAuth scopes.\n\nThe `events_url` value is a URI template. Replace `{/privacy}` with `/public` to retrieve only public events. Omit it to retrieve public events and, when authenticated as the user, private events. For more information, see \"[List events for the authenticated user](https://docs.github.com/rest/activity/events#list-events-for-the-authenticated-user).\"\n\nIf you are requesting information about an [Enterprise Managed User](https://docs.github.com/enterprise-cloud@latest/admin/managing-iam/understanding-iam-for-enterprises/about-enterprise-managed-users), or a GitHub App bot that is installed in an organization that uses Enterprise Managed Users, your requests must be authenticated as a user or GitHub App that has access to the organization to view that account's information. If you are not authorized, the request will return a `404 Not Found` status.\n\nThe `email` key in the following response is the publicly visible email address from your GitHub [profile page](https://github.com/settings/profile). When setting up your profile, you can select a primary email address to be public which provides an email entry for this endpoint. If you do not set a public email address for `email`, then it will have a value of `null`. You only see publicly visible email addresses when authenticated with GitHub. For more information, see [Authentication](https://docs.github.com/rest/guides/getting-started-with-the-rest-api#authentication).\n\nThe Emails API enables you to list all of your email addresses, and toggle a primary email to be visible publicly. For more information, see [Emails API](https://docs.github.com/rest/users/emails).",
+      "parameters": [
+        {
+          "name": "username",
+          "description": "The handle for the GitHub user account.",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request_body": null,
+      "responses": {
+        "200": {
+          "description": "Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/private-user"
+                  },
+                  {
+                    "$ref": "#/components/schemas/public-user"
+                  }
+                ],
+                "discriminator": {
+                  "propertyName": "user_view_type",
+                  "mapping": {
+                    "public": "#/components/schemas/public-user",
+                    "private": "#/components/schemas/private-user"
+                  }
+                }
+              },
+              "examples": {
+                "default-response": {
+                  "$ref": "#/components/examples/public-user-default-response"
+                },
+                "response-with-git-hub-plan-information": {
+                  "$ref": "#/components/examples/public-user-response-with-git-hub-plan-information"
+                }
+              }
+            }
+          }
+        },
+        "404": {
+          "description": "Resource not found",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/basic-error"
+              }
+            }
+          }
+        }
+      },
+      "official_docs": "https://docs.github.com/rest/users/users#get-a-user"
+    }
+  ]
+}
